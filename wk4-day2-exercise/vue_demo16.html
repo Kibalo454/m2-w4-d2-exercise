@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VUE Demo 16</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+</head>
+<body>
+
+  <div id="databinding">
+    <!-- Inline object value -->
+    <div v-changestyle="{ color: 'purple', size: '30px' }">
+      VueJS Directive (inline value)
+    </div>
+
+    <!-- Bound from data -->
+    <p v-changestyle="styleConfig">
+      VueJS Directive (bound from data)
+    </p>
+  </div>
+
+  <script>
+    // Global directive that reads binding.value
+    Vue.directive("changestyle", {
+      bind(el, binding) {
+        const { color = 'red', size = '30px' } = binding.value || {};
+        el.style.color = color;
+        el.style.fontSize = size;
+      }
+    });
+
+    new Vue({
+      el: '#databinding',
+      data: {
+        styleConfig: { color: '#2196F3', size: '24px' }
+      }
+    });
+  </script>
+
+</body>
+</html>

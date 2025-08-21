@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VUE Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+</head>
+<body>
+
+  <div id="databinding">
+    <button @click="showdata" :style="styleobj">Click</button>
+    <span style="font-size:25px;"><b>Main heading showing: {{ show }}</b></span>
+
+    <!-- This heading is conditionally rendered -->
+    <h1 v-if="show">This is a main heading</h1>
+    <h2>This is a sub heading</h2>
+  </div>
+
+  <script>
+    new Vue({
+      el: '#databinding',
+      data: {
+        show: true,
+        styleobj: {
+          backgroundColor: '#2196F3',  // no !important here
+          color: '#fff',
+          cursor: 'pointer',
+          padding: '8px 16px',
+          verticalAlign: 'middle',
+          border: 'none',
+          borderRadius: '4px'
+        }
+      },
+      methods: {
+        showdata() {
+          this.show = !this.show;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

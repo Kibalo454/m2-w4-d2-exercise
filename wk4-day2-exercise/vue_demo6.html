@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VUE Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .wrap { padding: 12px; }
+    .label { margin: 8px 0 12px; }
+  </style>
+</head>
+<body>
+
+  <div id="databinding" class="wrap">
+    <div class="label">Add Number 100 + 200 = {{ num1 + num2 }}</div>
+
+    <!-- The box: inline style binding + hover events -->
+    <div
+      :style="styleobj"
+      @mouseover="changebgcolor"
+      @mouseout="originalcolor"
+      title="Hover me to change color">
+    </div>
+  </div>
+
+  <script>
+    new Vue({
+      el: '#databinding',
+      data: {
+        num1: 100,
+        num2: 200,
+        total: '',
+        styleobj: {
+          width: '100px',
+          height: '100px',
+          backgroundColor: 'red'
+        }
+      },
+      methods: {
+        changebgcolor() {
+          this.styleobj.backgroundColor = 'green';
+        },
+        originalcolor() {
+          this.styleobj.backgroundColor = 'red';
+        }
+      }
+    })
+  </script>
+
+</body>
+</html>

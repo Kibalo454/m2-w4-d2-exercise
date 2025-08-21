@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VUE Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+  <style>
+    .demo-wrap div {
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 25px;
+    }
+    .info { color:#00529B; background-color:#BDE5F8; }
+    .active { color:#4F8A10; background-color:#DFF2BF; }
+    .displayError { color:#D8000C; background-color:#FFBABA; }
+    button { font-size:16px; padding:6px 10px; }
+  </style>
+</head>
+<body>
+  <div id="classbinding" class="demo-wrap">
+    <b>{{ title }}</b>
+
+    <!-- Cleaner: computed classes -->
+    <div :class="parentBoxClass">
+      Parent-bound box (computed :class)
+    </div>
+
+    <button @click="isActive = !isActive">Toggle Active</button>
+    <button @click="haserror = !haserror">Toggle Error</button>
+    <button @click="infoclass = (infoclass ? null : 'info')">Toggle Base "info"</button>
+
+    <!-- Classes on the component tag merge onto the root of the component -->
+    <new_component :class="{ active: isActive, displayError: haserror }"></new_component>
+  </div>
+
+  <script>
+    Vue.component('new_component', {
+      template: '<div class="info">Class Binding for component (root has "info")</div>'
+    });
+
+    new Vue({
+      el: '#classbinding',
+      data: {
+        title: 'This is class binding example',
+        infoclass: 'info',
+        isActive: false,
+        haserror: true
+      },
+      computed: {
+        parentBoxClass() {
+          return [this.infoclass, { active: this.isActive, displayError: this.haserror }];
+        }
+      }
+    });
+  </script>
+</body>
+</html>
